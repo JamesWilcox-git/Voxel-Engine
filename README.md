@@ -61,7 +61,6 @@ Key art for the game, rendered in Blender from the game's own models.
 <p align="center"><img src="media/art/odin-raft-loop.webp" width="880" alt="Animated render of the raft scene"></p>
 <p align="center"><img src="media/art/renders-sheet.jpg" width="880" alt="Contact sheet of 35 renders"></p>
 <p align="center"><img src="media/art/item-icons.png" width="700" alt="Item icons"></p>
-<p align="center"><img src="media/art/logo.png" width="500" alt="Vikings logo"></p>
 
 <details>
 <summary>All 57 renders</summary>
