@@ -82,3 +82,15 @@ Beyond the exact pages the whole map is drawn as a quadtree of height-only tiles
 - The world is stored in shards of 4 x 4 x 4 chunks, up to 3.5 MB each, autosaved every 20 s in batches of 32. The
   store's namespace is keyed by world epoch, seed, generator, palette and chunk size, so a generator change can never
   apply old edits to new terrain.
+
+## Collision and interaction
+
+- Render meshes never collide. Physics uses a player-centred window of 7 x 12 x 7 blocks, merged into at most 64 box
+  parts and refreshed every 0.08 s ([GreedyVoxelBoxes.luau](../samples/shared/GreedyVoxelBoxes.luau)).
+- Mining and placing pick their block with a grid-stepping (DDA) raycast over the voxel data.
+
+## Texture atlas
+
+- One 1024 x 1024 atlas of 11 x 11 cells. Each 16-pixel tile is scaled to 80 pixels with 6 pixels of edge extrusion
+  and a half-texel UV inset, so mipmaps never bleed between tiles.
+- Colour, roughness, normal and emissive maps share the layout.
