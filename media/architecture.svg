@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8B038"/>
+    </marker>
+    <marker id="step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B737D"/>
+    </marker>
+  </defs>
+  <rect width="900" height="530" rx="10" fill="#111316"/>
+
+  <!-- server -->
+  <rect x="24" y="40" width="330" height="346" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="40" y="66" font-size="12" letter-spacing="1.6" fill="#969EA8">SERVER (AUTHORITATIVE)</text>
+  <rect x="40" y="80" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="54" y="101" font-size="14" fill="#E2E6EB">World seed</text>
+  <text x="54" y="119" font-size="11.5" fill="#969EA8">random per server, versioned generator</text>
+  <rect x="40" y="140" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="54" y="161" font-size="14" fill="#E2E6EB">Edit overlay</text>
+  <text x="54" y="179" font-size="11.5" fill="#969EA8">removed-cell bitmask, placed cells, revision</text>
+  <rect x="40" y="200" width="298" height="50" rx="4" fill="#20242A" stroke="#E8B038" stroke-opacity="0.55"/>
+  <text x="54" y="221" font-size="14" fill="#E2E6EB">Mining and building</text>
+  <text x="54" y="239" font-size="11.5" fill="#969EA8">reach, hit face and timing checked on the server</text>
+  <rect x="40" y="260" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="54" y="281" font-size="14" fill="#E2E6EB">Persistence</text>
+  <text x="54" y="299" font-size="11.5" fill="#969EA8">edits only, sharded, optimistic merge</text>
+  <rect x="40" y="320" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="54" y="341" font-size="14" fill="#E2E6EB">Interest and rate limits</text>
+  <text x="54" y="359" font-size="11.5" fill="#969EA8">per-player chunk radius, request caps</text>
+
+  <!-- client -->
+  <rect x="546" y="40" width="330" height="346" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="562" y="66" font-size="12" letter-spacing="1.6" fill="#969EA8">CLIENT</text>
+  <rect x="562" y="80" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="576" y="101" font-size="14" fill="#E2E6EB">Worker pool</text>
+  <text x="576" y="119" font-size="11.5" fill="#969EA8">4 Actors generate chunks from the seed</text>
+  <rect x="562" y="140" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="576" y="161" font-size="14" fill="#E2E6EB">Chunk store</text>
+  <text x="576" y="179" font-size="11.5" fill="#969EA8">8 x 8 x 8 byte buffers, LRU of 12,288</text>
+  <rect x="562" y="200" width="298" height="50" rx="4" fill="#20242A" stroke="#E8B038" stroke-opacity="0.55"/>
+  <text x="576" y="221" font-size="14" fill="#E2E6EB">Near renderer</text>
+  <text x="576" y="239" font-size="11.5" fill="#969EA8">32 x 192 x 32 pages, one baked mesh each</text>
+  <rect x="562" y="260" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="576" y="281" font-size="14" fill="#E2E6EB">Far terrain</text>
+  <text x="576" y="299" font-size="11.5" fill="#969EA8">quadtree height tiles to the map edge</text>
+  <rect x="562" y="320" width="298" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="576" y="341" font-size="14" fill="#E2E6EB">Collision</text>
+  <text x="576" y="359" font-size="11.5" fill="#969EA8">7 x 12 x 7 window, at most 64 boxes</text>
+  <g stroke="#6B737D" stroke-width="1.5">
+    <line x1="711" y1="130" x2="711" y2="138" marker-end="url(#step)"/>
+    <line x1="711" y1="190" x2="711" y2="198" marker-end="url(#step)"/>
+    <line x1="711" y1="250" x2="711" y2="258" marker-end="url(#step)"/>
+  </g>
+
+  <!-- network -->
+  <line x1="338" y1="165" x2="558" y2="165" stroke="#E8B038" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="450" y="156" font-size="12" fill="#E8B038" text-anchor="middle">edit snapshots and deltas</text>
+  <line x1="562" y1="225" x2="342" y2="225" stroke="#E8B038" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="450" y="216" font-size="12" fill="#E8B038" text-anchor="middle">mine and place requests</text>
+  <text x="450" y="290" font-size="11.5" fill="#969EA8" text-anchor="middle">natural terrain is never sent:</text>
+  <text x="450" y="306" font-size="11.5" fill="#969EA8" text-anchor="middle">both sides generate it</text>
+  <text x="450" y="322" font-size="11.5" fill="#969EA8" text-anchor="middle">from the same seed</text>
+
+  <!-- shared -->
+  <line x1="189" y1="386" x2="189" y2="410" stroke="#6B737D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="711" y1="386" x2="711" y2="410" stroke="#6B737D" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="24" y="410" width="852" height="100" rx="6" fill="#171A1E" stroke="#2B3037"/>
+  <text x="40" y="434" font-size="12" letter-spacing="1.6" fill="#969EA8">SHARED: THE SAME CODE ON CLIENT AND SERVER</text>
+  <rect x="40" y="446" width="198" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="54" y="467" font-size="14" fill="#E2E6EB">Generator</text>
+  <text x="54" y="485" font-size="11.5" fill="#969EA8">same seed, same terrain</text>
+  <rect x="250" y="446" width="198" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="264" y="467" font-size="14" fill="#E2E6EB">Wire codec</text>
+  <text x="264" y="485" font-size="11.5" fill="#969EA8">smallest of three encodings</text>
+  <rect x="460" y="446" width="198" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="474" y="467" font-size="14" fill="#E2E6EB">Voxel raycast</text>
+  <text x="474" y="485" font-size="11.5" fill="#969EA8">grid-stepping DDA</text>
+  <rect x="670" y="446" width="190" height="50" rx="4" fill="#20242A" stroke="#353B43"/>
+  <text x="684" y="467" font-size="14" fill="#E2E6EB">Material traits</text>
+  <text x="684" y="485" font-size="11.5" fill="#969EA8">one table for every system</text>
+</svg>
