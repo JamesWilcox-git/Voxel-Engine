@@ -51,3 +51,77 @@ The full source is private. These files are from it, unchanged.
 | [GreedyVoxelBoxes.luau](samples/shared/GreedyVoxelBoxes.luau) | Merging solid voxels into few collision boxes |
 | [GreedyVoxelBoxesSelfTest.luau](samples/tests/GreedyVoxelBoxesSelfTest.luau) | Its self-test |
 | [FarTerrainMeshBuilder.luau](samples/client/FarTerrainMeshBuilder.luau) | Worker output to textured far-terrain meshes under the engine's vertex limits |
+
+## Game art
+
+Key art for the game, rendered in Blender from the game's own models.
+
+<p align="center"><img src="media/art/hero-forest-night.jpg" width="880" alt="A Viking facing the forest guardian at night"></p>
+<p align="center"><img src="media/art/hero-odin-raft.jpg" width="880" alt="A Viking on a raft facing a storm god"></p>
+<p align="center"><img src="media/art/odin-raft-loop.webp" width="880" alt="Animated render of the raft scene"></p>
+<p align="center"><img src="media/art/renders-sheet.jpg" width="880" alt="Contact sheet of 35 renders"></p>
+<p align="center"><img src="media/art/item-icons.png" width="700" alt="Item icons"></p>
+<p align="center"><img src="media/art/logo.png" width="500" alt="Vikings logo"></p>
+
+<details>
+<summary>All 57 renders</summary>
+<p align="center">
+<a href="media/renders/full/01_studio_true_size.jpg"><img src="media/renders/thumbs/01_studio_true_size.jpg" width="280" alt="01 studio true size"></a>
+<a href="media/renders/full/02_studio_player.jpg"><img src="media/renders/thumbs/02_studio_player.jpg" width="280" alt="02 studio player"></a>
+<a href="media/renders/full/03_studio_side.jpg"><img src="media/renders/thumbs/03_studio_side.jpg" width="280" alt="03 studio side"></a>
+<a href="media/renders/full/04_studio_behind.jpg"><img src="media/renders/thumbs/04_studio_behind.jpg" width="280" alt="04 studio behind"></a>
+<a href="media/renders/full/05_blocks_day.jpg"><img src="media/renders/thumbs/05_blocks_day.jpg" width="280" alt="05 blocks day"></a>
+<a href="media/renders/full/06_forest_gold.jpg"><img src="media/renders/thumbs/06_forest_gold.jpg" width="280" alt="06 forest gold"></a>
+<a href="media/renders/full/07_forest_night.jpg"><img src="media/renders/thumbs/07_forest_night.jpg" width="280" alt="07 forest night"></a>
+<a href="media/renders/full/08_forest_sunset.jpg"><img src="media/renders/thumbs/08_forest_sunset.jpg" width="280" alt="08 forest sunset"></a>
+<a href="media/renders/full/09_colossus.jpg"><img src="media/renders/thumbs/09_colossus.jpg" width="280" alt="09 colossus"></a>
+<a href="media/renders/full/10_cutout.jpg"><img src="media/renders/thumbs/10_cutout.jpg" width="280" alt="10 cutout"></a>
+<a href="media/renders/full/aegir_01_studio_side.jpg"><img src="media/renders/thumbs/aegir_01_studio_side.jpg" width="280" alt="aegir 01 studio side"></a>
+<a href="media/renders/full/aegir_02_studio_behind.jpg"><img src="media/renders/thumbs/aegir_02_studio_behind.jpg" width="280" alt="aegir 02 studio behind"></a>
+<a href="media/renders/full/aegir_03_sea_sunset.jpg"><img src="media/renders/thumbs/aegir_03_sea_sunset.jpg" width="280" alt="aegir 03 sea sunset"></a>
+<a href="media/renders/full/aegir_04_sea_deep.jpg"><img src="media/renders/thumbs/aegir_04_sea_deep.jpg" width="280" alt="aegir 04 sea deep"></a>
+<a href="media/renders/full/aegir_05_sea_violet.jpg"><img src="media/renders/thumbs/aegir_05_sea_violet.jpg" width="280" alt="aegir 05 sea violet"></a>
+<a href="media/renders/full/aegir_06_colossus.jpg"><img src="media/renders/thumbs/aegir_06_colossus.jpg" width="280" alt="aegir 06 colossus"></a>
+<a href="media/renders/full/aegir_07_cutout.jpg"><img src="media/renders/thumbs/aegir_07_cutout.jpg" width="280" alt="aegir 07 cutout"></a>
+<a href="media/renders/full/aegir_08_raft_defiant.jpg"><img src="media/renders/thumbs/aegir_08_raft_defiant.jpg" width="280" alt="aegir 08 raft defiant"></a>
+<a href="media/renders/full/crew_01_crew_day.jpg"><img src="media/renders/thumbs/crew_01_crew_day.jpg" width="280" alt="crew 01 crew day"></a>
+<a href="media/renders/full/crew_02_crew_evening.jpg"><img src="media/renders/thumbs/crew_02_crew_evening.jpg" width="280" alt="crew 02 crew evening"></a>
+<a href="media/renders/full/crew_03_crew_storm.jpg"><img src="media/renders/thumbs/crew_03_crew_storm.jpg" width="280" alt="crew 03 crew storm"></a>
+<a href="media/renders/full/dragon_01_chase_dusk.jpg"><img src="media/renders/thumbs/dragon_01_chase_dusk.jpg" width="280" alt="dragon 01 chase dusk"></a>
+<a href="media/renders/full/dragon_02_chase_night.jpg"><img src="media/renders/thumbs/dragon_02_chase_night.jpg" width="280" alt="dragon 02 chase night"></a>
+<a href="media/renders/full/dragon_03_chase_sunset.jpg"><img src="media/renders/thumbs/dragon_03_chase_sunset.jpg" width="280" alt="dragon 03 chase sunset"></a>
+<a href="media/renders/full/hoard_01_hoard_gold.jpg"><img src="media/renders/thumbs/hoard_01_hoard_gold.jpg" width="280" alt="hoard 01 hoard gold"></a>
+<a href="media/renders/full/hoard_02_hoard_ice.jpg"><img src="media/renders/thumbs/hoard_02_hoard_ice.jpg" width="280" alt="hoard 02 hoard ice"></a>
+<a href="media/renders/full/hoard_03_hoard_violet.jpg"><img src="media/renders/thumbs/hoard_03_hoard_violet.jpg" width="280" alt="hoard 03 hoard violet"></a>
+<a href="media/renders/full/horde_01_horde_moon.jpg"><img src="media/renders/thumbs/horde_01_horde_moon.jpg" width="280" alt="horde 01 horde moon"></a>
+<a href="media/renders/full/horde_02_horde_fog.jpg"><img src="media/renders/thumbs/horde_02_horde_fog.jpg" width="280" alt="horde 02 horde fog"></a>
+<a href="media/renders/full/horde_03_horde_dusk.jpg"><img src="media/renders/thumbs/horde_03_horde_dusk.jpg" width="280" alt="horde 03 horde dusk"></a>
+<a href="media/renders/full/kari_01_studio_side.jpg"><img src="media/renders/thumbs/kari_01_studio_side.jpg" width="280" alt="kari 01 studio side"></a>
+<a href="media/renders/full/kari_02_studio_behind.jpg"><img src="media/renders/thumbs/kari_02_studio_behind.jpg" width="280" alt="kari 02 studio behind"></a>
+<a href="media/renders/full/kari_03_peak_violet.jpg"><img src="media/renders/thumbs/kari_03_peak_violet.jpg" width="280" alt="kari 03 peak violet"></a>
+<a href="media/renders/full/kari_04_peak_rose.jpg"><img src="media/renders/thumbs/kari_04_peak_rose.jpg" width="280" alt="kari 04 peak rose"></a>
+<a href="media/renders/full/kari_05_peak_night.jpg"><img src="media/renders/thumbs/kari_05_peak_night.jpg" width="280" alt="kari 05 peak night"></a>
+<a href="media/renders/full/kari_06_colossus.jpg"><img src="media/renders/thumbs/kari_06_colossus.jpg" width="280" alt="kari 06 colossus"></a>
+<a href="media/renders/full/kari_07_cutout.jpg"><img src="media/renders/thumbs/kari_07_cutout.jpg" width="280" alt="kari 07 cutout"></a>
+<a href="media/renders/full/kari_08_crag_defiant.jpg"><img src="media/renders/thumbs/kari_08_crag_defiant.jpg" width="280" alt="kari 08 crag defiant"></a>
+<a href="media/renders/full/odin_01_studio_side.jpg"><img src="media/renders/thumbs/odin_01_studio_side.jpg" width="280" alt="odin 01 studio side"></a>
+<a href="media/renders/full/odin_02_studio_behind.jpg"><img src="media/renders/thumbs/odin_02_studio_behind.jpg" width="280" alt="odin 02 studio behind"></a>
+<a href="media/renders/full/odin_03_sea_storm.jpg"><img src="media/renders/thumbs/odin_03_sea_storm.jpg" width="280" alt="odin 03 sea storm"></a>
+<a href="media/renders/full/odin_04_sea_gold.jpg"><img src="media/renders/thumbs/odin_04_sea_gold.jpg" width="280" alt="odin 04 sea gold"></a>
+<a href="media/renders/full/odin_05_sea_night.jpg"><img src="media/renders/thumbs/odin_05_sea_night.jpg" width="280" alt="odin 05 sea night"></a>
+<a href="media/renders/full/odin_06_colossus.jpg"><img src="media/renders/thumbs/odin_06_colossus.jpg" width="280" alt="odin 06 colossus"></a>
+<a href="media/renders/full/odin_07_cutout.jpg"><img src="media/renders/thumbs/odin_07_cutout.jpg" width="280" alt="odin 07 cutout"></a>
+<a href="media/renders/full/odin_08_raft_defiant.jpg"><img src="media/renders/thumbs/odin_08_raft_defiant.jpg" width="280" alt="odin 08 raft defiant"></a>
+<a href="media/renders/full/surtr_01_studio_side.jpg"><img src="media/renders/thumbs/surtr_01_studio_side.jpg" width="280" alt="surtr 01 studio side"></a>
+<a href="media/renders/full/surtr_02_studio_behind.jpg"><img src="media/renders/thumbs/surtr_02_studio_behind.jpg" width="280" alt="surtr 02 studio behind"></a>
+<a href="media/renders/full/surtr_03_crater_fire.jpg"><img src="media/renders/thumbs/surtr_03_crater_fire.jpg" width="280" alt="surtr 03 crater fire"></a>
+<a href="media/renders/full/surtr_04_crater_dusk.jpg"><img src="media/renders/thumbs/surtr_04_crater_dusk.jpg" width="280" alt="surtr 04 crater dusk"></a>
+<a href="media/renders/full/surtr_05_crater_night.jpg"><img src="media/renders/thumbs/surtr_05_crater_night.jpg" width="280" alt="surtr 05 crater night"></a>
+<a href="media/renders/full/surtr_06_colossus.jpg"><img src="media/renders/thumbs/surtr_06_colossus.jpg" width="280" alt="surtr 06 colossus"></a>
+<a href="media/renders/full/surtr_07_cutout.jpg"><img src="media/renders/thumbs/surtr_07_cutout.jpg" width="280" alt="surtr 07 cutout"></a>
+<a href="media/renders/full/surtr_08_ledge_defiant.jpg"><img src="media/renders/thumbs/surtr_08_ledge_defiant.jpg" width="280" alt="surtr 08 ledge defiant"></a>
+<a href="media/renders/full/timber_01_timber_gold.jpg"><img src="media/renders/thumbs/timber_01_timber_gold.jpg" width="280" alt="timber 01 timber gold"></a>
+<a href="media/renders/full/timber_02_timber_dusk.jpg"><img src="media/renders/thumbs/timber_02_timber_dusk.jpg" width="280" alt="timber 02 timber dusk"></a>
+<a href="media/renders/full/timber_03_timber_morning.jpg"><img src="media/renders/thumbs/timber_03_timber_morning.jpg" width="280" alt="timber 03 timber morning"></a>
+</p>
+</details>
