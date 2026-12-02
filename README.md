@@ -18,3 +18,10 @@ A streamed, server-authoritative voxel engine for Roblox, written in Luau, and t
 Near the player the world is drawn as full-height pages of 32 x 192 x 32 blocks, each baked into one static mesh from
 only the faces that touch air. Beyond that window the whole map is a quadtree of height tiles that splits as the
 player approaches, with the exact window snapped to its grid so the two never overlap.
+
+## Architecture
+
+<p align="center"><img src="media/architecture.svg" width="900" alt="Server, client and shared layers"></p>
+
+World model, generation, both renderers, networking, persistence, collision and the texture atlas are covered in
+[docs/architecture.md](docs/architecture.md).
