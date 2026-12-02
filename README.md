@@ -125,3 +125,24 @@ Key art for the game, rendered in Blender from the game's own models.
 <a href="media/renders/full/timber_03_timber_morning.jpg"><img src="media/renders/thumbs/timber_03_timber_morning.jpg" width="280" alt="timber 03 timber morning"></a>
 </p>
 </details>
+
+## How it was built
+
+I built this engine in Roblox Studio with AI coding agents (Claude) working from an implementation plan I devised. The
+agents followed a specialized set of rules for Roblox development, used custom skills I designed for modeling and
+animation, and communicated with Studio via an MCP server. Each completed feature was tracked via Git, and ran through
+self-tests, fixed-seed benchmarks and human-in-the-loop testing before being shipped.
+
+- **Architecture:** server-authoritative edits over deterministic, seed-generated terrain. Clients generate natural
+  terrain themselves and receive only edits, so bandwidth scales with what players change, not with the world.
+- **Rendering:** exact baked pages near the player, a quadtree of height tiles to the map edge, and chunk generation
+  on parallel workers under an adaptive frame budget.
+- **Requirements:** I set the engine's invariants and acceptance checks: exact blocks near the player, no seams
+  between pages, no hole while a page rebuilds, and no visual part per block.
+- **Measurement:** every renderer change was A/B benchmarked on a fixed seed against a same-build control, then kept
+  or rejected on the numbers.
+- **Test and evaluation:** 41 self-test modules, plus playtests of every build. Nothing shipped without my sign-off.
+- **Output:** 464 commits and about 144,000 lines of Luau: the engine and a full survival game on it, with creatures,
+  a rideable dragon, disasters, crafting, boats, villages and bosses.
+
+**Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python, Claude Code.
