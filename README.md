@@ -10,3 +10,11 @@ A streamed, server-authoritative voxel engine for Roblox, written in Luau, and t
 - Exact block meshes near the player, and a quadtree of height tiles out to the edge of the map.
 - Edits persist as sparse per-chunk overlays with revisions and optimistic merges.
 - 41 self-test modules, and fixed-seed A/B benchmarks for every renderer change.
+
+## Rendering
+
+<p align="center"><img src="media/far-terrain-lod.gif" width="800" alt="Far terrain quadtree following a player across the map"></p>
+
+Near the player the world is drawn as full-height pages of 32 x 192 x 32 blocks, each baked into one static mesh from
+only the faces that touch air. Beyond that window the whole map is a quadtree of height tiles that splits as the
+player approaches, with the exact window snapped to its grid so the two never overlap.
