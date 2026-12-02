@@ -145,3 +145,8 @@ self-tests, fixed-seed benchmarks and human-in-the-loop testing before being shi
   a rideable dragon, disasters, crafting, boats, villages and bosses.
 
 **Tools:** Luau, Roblox Studio, Rojo, Blender (Python), Python, Claude Code.
+
+## More work
+
+[Networked Combat Simulation](https://github.com/JamesWilcox-git/networked-combat-simulation): a server-authoritative
+first-person combat system for Roblox, with deterministic ballistics and lag-compensated hit validation.
