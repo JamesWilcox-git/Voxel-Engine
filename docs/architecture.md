@@ -94,3 +94,24 @@ Beyond the exact pages the whole map is drawn as a quadtree of height-only tiles
 - One 1024 x 1024 atlas of 11 x 11 cells. Each 16-pixel tile is scaled to 80 pixels with 6 pixels of edge extrusion
   and a half-texel UV inset, so mipmaps never bleed between tiles.
 - Colour, roughness, normal and emissive maps share the layout.
+
+## Measurements
+
+Renderer changes were kept or rejected on fixed-seed A/B benchmarks against a same-build control.
+
+| Change | Result |
+| --- | --- |
+| Chunk generation on 4 Actors | full column build 164 ms to 109 ms; main-thread scan CPU down 63% |
+| Packed face extraction | builder time 104 ms to 64 ms; throughput up 19.5% |
+| Intrusive LRU for the chunk cache | 13.7 us to 0.84 us per eviction |
+| One opaque atlas instead of two | 19.7% and 25.9% more pages per second over two runs |
+
+In a long Studio playtest after the far terrain landed: about 60 fps on average, 62 draw calls and 78,000
+triangles on screen.
+
+## Testing
+
+- 41 self-test modules with assertions, run in Studio edit mode
+  ([GreedyVoxelBoxesSelfTest.luau](../samples/tests/GreedyVoxelBoxesSelfTest.luau)).
+- Codecs are round-trip tested, and the packed face extraction was checked against the old sampler on 64,152
+  values before it replaced it.
