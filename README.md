@@ -25,3 +25,14 @@ player approaches, with the exact window snapped to its grid so the two never ov
 
 World model, generation, both renderers, networking, persistence, collision and the texture atlas are covered in
 [docs/architecture.md](docs/architecture.md).
+
+## Measured
+
+Renderer changes were kept or rejected on fixed-seed A/B benchmarks against a same-build control.
+
+| Change | Result |
+| --- | --- |
+| Chunk generation on 4 Actors | full column build 164 ms to 109 ms |
+| Packed face extraction | builder time 104 ms to 64 ms |
+| Intrusive LRU for the chunk cache | 13.7 us to 0.84 us per eviction |
+| One opaque atlas instead of two | up to 25.9% more pages per second |
