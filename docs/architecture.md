@@ -19,3 +19,15 @@
 - Player edits live in a sparse overlay per chunk: a 64-byte removed-cell bitmask, a table of placed cells, an
   optional 16-bit block state, a revision that only goes up, and a 128-entry operation log.
 - Clients keep generated chunks in an intrusive LRU of 12,288 buffers (about 6 MiB).
+
+## Generation
+
+- One seed per server. The generator produces an archipelago of themed lands, ridged-multifractal mountains, six
+  surface biomes, noise caves with rooms, ores, ruins, towers, strongholds, a volcano and floating islands.
+- Clients generate chunks on 4 Actors (2 on touch devices) running in parallel Luau
+  ([ChunkGenerationWorker.client.luau](../samples/client/ChunkGenerationWorker.client.luau)). Chunk coordinates go in;
+  one packed buffer of finished chunks comes back.
+- Each worker takes batches of 24 jobs inside a 4 ms frame budget. The budget drops to 70% after a late frame and
+  grows by 5% per on-time frame, up to twice the base.
+- Caves are noise tunnels and rooms with an early-out bound, so most chunks skip the cave pass
+  ([CaveGenerator.luau](../samples/shared/CaveGenerator.luau)).
