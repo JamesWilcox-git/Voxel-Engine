@@ -60,3 +60,16 @@ Beyond the exact pages the whole map is drawn as a quadtree of height-only tiles
   and the two renderers never overlap.
 - Tiles are built on the workers, baked with their own small texture, and capped at 6,000 quads per mesh
   ([FarTerrainMeshBuilder.luau](../samples/client/FarTerrainMeshBuilder.luau)).
+
+## Networking and validation
+
+- The server sends edits, never terrain. A chunk request whose revision matches gets "unchanged"; otherwise a
+  snapshot of its edits. Live edits go out as deltas batched every 50 ms.
+- Each player has an interest radius of 12 chunks horizontally and 24 vertically. Requests are capped at 5,200 chunks
+  with a 0.1 s cooldown, and replies at 1 MiB.
+- Placed cells go over the wire as whichever is smallest: a 3-byte list, a 4-bit packing or an 8-bit packing
+  ([ChunkWireCodec.luau](../samples/shared/ChunkWireCodec.luau)).
+- Mining is held and timed on the server. Reach (28 studs), the hit face and the block are checked against the
+  authoritative world when it starts and again when it completes.
+- Placement checks reach, face adjacency, overlap with characters and a per-player cap, and drops duplicate
+  operation IDs.
