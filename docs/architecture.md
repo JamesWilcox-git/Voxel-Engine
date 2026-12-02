@@ -73,3 +73,12 @@ Beyond the exact pages the whole map is drawn as a quadtree of height-only tiles
   authoritative world when it starts and again when it completes.
 - Placement checks reach, face adjacency, overlap with characters and a per-player cap, and drops duplicate
   operation IDs.
+
+## Persistence
+
+- Only edits are saved: removed cells, placed cells with their owner, and feature state.
+- Every chunk carries a revision. Saves merge with optimistic concurrency and report each chunk as inserted, updated,
+  idempotent, conflicting or corrupt ([ChunkPersistenceMerge.luau](../samples/shared/ChunkPersistenceMerge.luau)).
+- The world is stored in shards of 4 x 4 x 4 chunks, up to 3.5 MB each, autosaved every 20 s in batches of 32. The
+  store's namespace is keyed by world epoch, seed, generator, palette and chunk size, so a generator change can never
+  apply old edits to new terrain.
