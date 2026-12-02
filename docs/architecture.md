@@ -29,7 +29,8 @@
   one packed buffer of finished chunks comes back.
 - Each worker takes batches of 24 jobs inside a 4 ms frame budget. The budget drops to 70% after a late frame and
   grows by 5% per on-time frame, up to twice the base.
-- Caves are noise tunnels and rooms with an early-out bound, so most chunks skip the cave pass
+- Caves are tunnel and room noise fields evaluated one at a time per voxel, stopping as soon as the answer is
+  settled; most solid voxels need one or two of the three fields
   ([CaveGenerator.luau](../samples/shared/CaveGenerator.luau)).
 
 ## Near renderer
@@ -113,5 +114,5 @@ triangles on screen.
 
 - 41 self-test modules with assertions, run in Studio edit mode
   ([GreedyVoxelBoxesSelfTest.luau](../samples/tests/GreedyVoxelBoxesSelfTest.luau)).
-- Codecs are round-trip tested, and the packed face extraction was checked against the old sampler on 64,152
-  values before it replaced it.
+- Codecs are round-trip tested. The packed chunk snapshots matched the old sampler on 64,152 checked values, across
+  natural, mined, placed and negative-coordinate chunks, before they replaced it.
