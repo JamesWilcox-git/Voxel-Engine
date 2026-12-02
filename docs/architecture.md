@@ -31,3 +31,19 @@
   grows by 5% per on-time frame, up to twice the base.
 - Caves are noise tunnels and rooms with an early-out bound, so most chunks skip the cave pass
   ([CaveGenerator.luau](../samples/shared/CaveGenerator.luau)).
+
+## Near renderer
+
+- The world near the player is drawn as full-height pages of 32 x 192 x 32 blocks, each one static mesh.
+- Face extraction uses a 256 x 256 face-visibility table, skips empty layers four bytes at a time and packs each
+  visible face into one 32-bit record of voxel, material and face
+  ([PageFaceExtractor.luau](../samples/shared/PageFaceExtractor.luau)).
+- A page is built in an `EditableMesh`, baked with `CreateDataModelContentAsync`, and turned into a `MeshPart` with
+  collision and queries off. The `EditableMesh` is destroyed after the bake, so no mutable mesh memory is held.
+- Pieces over 14,000 triangles (the engine limit is 20,000) are halved recursively.
+- Swaps are atomic: the new page is staged and preloaded, and the old one is destroyed only after its replacement has
+  drawn a frame. An edit rebuilds its page and any page sharing a face with it.
+- A page being dug keeps its `EditableMesh` and skips the bake until digging stops there, so mining costs one bake
+  instead of one per block.
+- Up to 86 pages are visible and 107 more are cached outside the workspace for instant return, evicted least
+  recently used.
