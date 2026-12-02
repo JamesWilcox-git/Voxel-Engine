@@ -36,3 +36,18 @@ Renderer changes were kept or rejected on fixed-seed A/B benchmarks against a sa
 | Packed face extraction | builder time 104 ms to 64 ms |
 | Intrusive LRU for the chunk cache | 13.7 us to 0.84 us per eviction |
 | One opaque atlas instead of two | up to 25.9% more pages per second |
+
+## Code samples
+
+The full source is private. These files are from it, unchanged.
+
+| File | What it shows |
+| --- | --- |
+| [PageFaceExtractor.luau](samples/shared/PageFaceExtractor.luau) | Table-driven face culling with word-wise empty-layer skips and packed face records |
+| [ChunkGenerationWorker.client.luau](samples/client/ChunkGenerationWorker.client.luau) | A parallel Luau worker generating chunks into one packed buffer |
+| [CaveGenerator.luau](samples/shared/CaveGenerator.luau) | Deterministic tunnel and room noise with per-voxel early exits |
+| [ChunkWireCodec.luau](samples/shared/ChunkWireCodec.luau) | Validated binary encoding of chunk edits, picking the smallest layout |
+| [ChunkPersistenceMerge.luau](samples/shared/ChunkPersistenceMerge.luau) | Revision-based optimistic merging of saved chunks |
+| [GreedyVoxelBoxes.luau](samples/shared/GreedyVoxelBoxes.luau) | Merging solid voxels into few collision boxes |
+| [GreedyVoxelBoxesSelfTest.luau](samples/tests/GreedyVoxelBoxesSelfTest.luau) | Its self-test |
+| [FarTerrainMeshBuilder.luau](samples/client/FarTerrainMeshBuilder.luau) | Worker output to textured far-terrain meshes under the engine's vertex limits |
