@@ -47,3 +47,16 @@
   instead of one per block.
 - Up to 86 pages are visible and 107 more are cached outside the workspace for instant return, evicted least
   recently used.
+
+## Far terrain
+
+Beyond the exact pages the whole map is drawn as a quadtree of height-only tiles.
+
+- Root tiles are 256 blocks wide and leaves 32. A tile splits while the player is closer than 0.75 x its width, or
+  while it touches the exact window.
+- Cells are 8, 4, 1 and 1 blocks for 256, 128, 64 and 32-block tiles, and heights snap to coarser steps with
+  distance, so distant faces merge.
+- The exact window is 3 x 3 pages, snapped to the leaf grid so every leaf tile is wholly inside or wholly outside it
+  and the two renderers never overlap.
+- Tiles are built on the workers, baked with their own small texture, and capped at 6,000 quads per mesh
+  ([FarTerrainMeshBuilder.luau](../samples/client/FarTerrainMeshBuilder.luau)).
